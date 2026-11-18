@@ -5,6 +5,6 @@ services:
     restart: unless-stopped
     env_file: .env
     ports:
-      - "3000:3000"
+      - "1122:1122"
     volumes:
       - ./data:/app/data
