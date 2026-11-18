@@ -1,16 +1,73 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1020"><meta name="description" content="Çilingir Pro saha iş ve ekip yönetimi"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/styles.css"><title>Çilingir Pro</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Çilingir Pro saha iş ve ekip yönetimi">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Çilingir Pro">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Çilingir Pro · Saha Yönetimi</title>
 </head>
-<body><main id="app" class="shell"><section id="login-view" class="login glass"><div class="brand-mark">ÇP</div><p class="eyebrow">SAHA YÖNETİM PLATFORMU</p><h1>Çilingir Pro</h1><p class="muted">Ekibin, işlerin ve saha tek ekranda.</p><form id="login-form"><label>E-posta<input name="email" type="email" autocomplete="username" required></label><label>Şifre<input name="password" type="password" autocomplete="current-password" required></label><button class="primary wide">Giriş Yap</button><p class="error" id="login-error"></p></form><small>POWERED BY ENES BURSALI</small></section>
-<section id="dashboard" class="hidden"><header class="topbar glass"><div><p class="eyebrow">ÇİLİNGİR PRO</p><strong id="welcome"></strong></div><div class="header-actions"><button id="push-button" class="icon-btn" aria-label="Bildirimleri aç">♧</button><button id="logout" class="icon-btn" aria-label="Çıkış yap">↗</button></div></header>
-<div id="root-panel" class="glass panel hidden"><h2>Firma Yönetimi</h2><form id="tenant-form" class="form-grid"><input name="companyName" placeholder="Firma adı" required><input name="slug" placeholder="Firma kodu (örn. merkez)" required><input name="adminName" placeholder="Yönetici adı" required><input name="email" type="email" placeholder="Yönetici e-posta" required><input name="password" type="password" placeholder="Geçici şifre (12+ karakter)" minlength="12" required><button class="primary">Firma ve Yönetici Oluştur</button></form><p id="root-message" class="muted"></p><div id="tenant-list"></div></div>
-<section id="company-app" class="hidden"><div class="summary-row"><div class="stat glass"><span>BEKLEYEN</span><strong id="open-count">0</strong></div><div class="stat glass success"><span>ÇÖZÜLEN</span><strong id="resolved-count">0</strong></div></div>
-<div id="map-panel" class="glass panel hidden"><div class="panel-title"><div><p class="eyebrow">SAHA EKİBİ</p><h2>Canlı Konum</h2></div><span class="live-dot">CANLI</span></div><div id="map"></div></div>
-<section class="glass panel"><div class="panel-title"><div><p class="eyebrow">İŞ TAKİBİ</p><h2>İş Kayıtları</h2></div><button id="add-job" class="primary">＋ Yeni İş</button></div><div class="tabs"><button class="tab active" data-status="open">Bekleyen <b id="tab-open">0</b></button><button class="tab" data-status="resolved">Çözülen <b id="tab-resolved">0</b></button></div><div id="job-list" class="job-list"></div></section>
-<div class="glass panel settings"><div><strong>İş hatırlatıcısı</strong><small>Bekleyen işler için bildirim aralığı</small></div><select id="reminder"><option value="15">15 dakika</option><option value="30">30 dakika</option></select></div>
-<div id="worker-form-panel" class="glass panel hidden"><h3>Saha personeli ekle</h3><form id="worker-form" class="form-grid"><input name="name" placeholder="Ad soyad" required><input name="email" type="email" placeholder="E-posta" required><input name="password" type="password" placeholder="Geçici şifre (12+ karakter)" minlength="12" required><button class="secondary">Personel Oluştur</button></form></div>
-</section><footer>POWERED BY ENES BURSALI</footer></section>
-</main><dialog id="job-dialog" class="glass"><form id="job-form"><div class="panel-title"><h2>Yeni İş Kaydı</h2><button type="button" class="icon-btn" data-close>✕</button></div><label>Müşteri adı<input name="customerName" placeholder="Boş bırakılırsa Müşteri"></label><label>Telefon<input name="phone" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label><p id="customer-warning" class="notice hidden"></p><label>Adres<input name="address" placeholder="Açık adres" required></label><label>Hizmet kategorisi<select name="category" required></select></label><label>Not<textarea name="notes" rows="3"></textarea></label><label id="assignee-label" class="hidden">Atanacak personel<select name="assignedTo"></select></label><button class="primary wide">Kaydı Oluştur</button><p class="error" id="job-error"></p></form></dialog><dialog id="resolve-dialog" class="glass"><form id="resolve-form"><div class="panel-title"><h2>İşi Çözümle</h2><button type="button" class="icon-btn" data-close>✕</button></div><input name="jobId" type="hidden"><label>Yapılan işlem detayı<textarea name="resolution" rows="4" required></textarea></label><label>Alınan ücret (TL)<input name="fee" type="number" min="0" step="0.01" required></label><button class="primary wide">İşi Kapat</button><p class="error" id="resolve-error"></p></form></dialog><div id="toast" role="status" class="toast"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="/app.js" defer></script></body></html>
+<body>
+  <main id="app" class="app-shell">
+    <section id="login-view" class="login-screen hidden">
+      <div class="login-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-key">⌘</div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
+      <div class="login-card glass">
+        <a class="brand" href="#" aria-label="Çilingir Pro ana sayfa"><span class="brand-icon">ÇP</span><span>Çilingir <b>Pro</b></span></a>
+        <p class="eyebrow">SAHA YÖNETİM PLATFORMU</p>
+        <h1>İşinizin başında,<br><span>ekibinizle birlikte.</span></h1>
+        <p class="login-copy">İş kayıtları, ekip koordinasyonu ve saha takibi tek yerde.</p>
+        <form id="login-form" class="login-form">
+          <label for="login-email">E-posta adresi</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="ornek@firma.com" required>
+          <label for="login-password">Şifre</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Şifrenizi girin" required>
+          <p id="login-error" class="error" role="alert"></p>
+          <button class="button primary wide" type="submit"><span>Güvenli giriş yap</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="login-foot"><span class="secure-dot"></span> Güvenli oturum · Yetkinize özel erişim</div>
+        <div class="powered">POWERED BY <b>ENES BURSALI</b></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <header class="topbar glass">
+        <a class="brand" href="#" aria-label="Çilingir Pro"><span class="brand-icon">ÇP</span><span>Çilingir <b>Pro</b></span></a>
+        <div class="topbar-right"><div class="user-chip"><span class="avatar" id="avatar">Ç</span><span><small>Hoş geldiniz</small><strong id="welcome"></strong></span></div><button id="push-button" class="icon-button" type="button" aria-label="Bildirimleri etkinleştir" title="Bildirimleri etkinleştir">♧</button><button id="logout" class="icon-button logout-button" type="button" aria-label="Çıkış yap" title="Çıkış yap">↗</button></div>
+      </header>
+
+      <section id="root-panel" class="root-view hidden">
+        <div class="page-heading"><div><p class="eyebrow">SİSTEM YÖNETİMİ</p><h1>Firma yönetimi</h1><p class="muted">Yeni firma ve ilk yönetici hesabını tek adımda oluşturun.</p></div><span class="role-pill root-pill">✦ SÜPER YÖNETİCİ</span></div>
+        <div class="glass panel root-create"><div class="section-heading"><span class="section-icon purple-icon">＋</span><div><h2>Yeni firma ekle</h2><p>Firma ve yönetici hesabı birlikte oluşturulur.</p></div></div><form id="tenant-form" class="tenant-form"><input name="companyName" placeholder="Firma adı" aria-label="Firma adı" required><input name="slug" placeholder="Firma kodu (örn. merkez)" aria-label="Firma kodu" required><input name="adminName" placeholder="Yönetici adı soyadı" aria-label="Yönetici adı" required><input name="email" type="email" placeholder="Yönetici e-posta adresi" aria-label="Yönetici e-posta adresi" required><input name="password" type="password" placeholder="Geçici şifre · en az 12 karakter" aria-label="Geçici şifre" minlength="12" required><button class="button primary" type="submit">Firma oluştur <span>→</span></button></form><p id="root-message" class="form-message" role="status"></p></div>
+        <div class="glass panel"><div class="section-heading list-heading"><span class="section-icon">▤</span><div><h2>Kayıtlı firmalar</h2><p>Sistemdeki firma ve yöneticiler.</p></div></div><div id="tenant-list" class="tenant-list"></div></div>
+      </section>
+
+      <section id="company-app" class="company-view hidden">
+        <div class="page-heading"><div><p class="eyebrow">FİRMA OPERASYONLARI</p><h1>Kontrol paneli</h1><p class="muted">Bugünün işlerini ve saha ekibini buradan yönetin.</p></div><span class="role-pill"><span class="live-dot"></span> SİSTEM AKTİF</span></div>
+        <div class="summary-grid"><article class="summary-card glass open-summary"><div class="summary-top"><span class="summary-icon">◷</span><span class="summary-label">BEKLEYEN İŞLER</span></div><strong id="open-count">0</strong><small>İşlem bekliyor</small></article><article class="summary-card glass done-summary"><div class="summary-top"><span class="summary-icon">✓</span><span class="summary-label">ÇÖZÜLEN İŞLER</span></div><strong id="resolved-count">0</strong><small>Tamamlandı</small></article></div>
+
+        <div id="map-panel" class="glass panel map-panel hidden"><div class="section-heading"><span class="section-icon map-icon">⌖</span><div><h2>Sahadaki ekip</h2><p>Personelin son konumları canlı görüntülenir.</p></div><span class="live-label"><i></i> CANLI</span></div><div id="map" aria-label="Saha ekibi canlı haritası"></div><p class="map-caption">🏍️ Konum paylaşımı saha personelinin cihaz iznine bağlıdır.</p></div>
+
+        <section class="glass panel work-panel"><div class="work-heading"><div class="section-heading"><span class="section-icon work-icon">▤</span><div><h2>İş kayıtları</h2><p>İşleri görüntüleyin ve güncel tutun.</p></div></div><button id="add-job" class="button primary add-button" type="button"><span>＋</span> Yeni iş</button></div><div class="job-tabs"><button class="tab active" data-status="open" type="button">Bekleyen <b id="tab-open">0</b></button><button class="tab" data-status="resolved" type="button">Çözülen <b id="tab-resolved">0</b></button></div><div id="job-list" class="job-list"></div></section>
+
+        <div class="settings-row"><div class="settings-copy"><span class="section-icon bell-icon">♧</span><span><strong>Bekleyen iş hatırlatıcısı</strong><small>Açık iş varsa bildirim gönder</small></span></div><select id="reminder" aria-label="Hatırlatma aralığı"><option value="15">Her 15 dakika</option><option value="30">Her 30 dakika</option></select></div>
+        <section id="worker-form-panel" class="glass panel worker-panel hidden"><div class="section-heading"><span class="section-icon people-icon">＋</span><div><h2>Saha personeli</h2><p>Firma ekibinize yeni kullanıcı ekleyin.</p></div></div><form id="worker-form" class="worker-form"><input name="name" placeholder="Ad soyad" aria-label="Personel adı" required><input name="email" type="email" placeholder="E-posta adresi" aria-label="Personel e-posta adresi" required><input name="password" type="password" placeholder="Geçici şifre · en az 12 karakter" aria-label="Geçici şifre" minlength="12" required><button class="button secondary" type="submit">Personel oluştur</button></form></section>
+      </section>
+      <footer class="app-footer">POWERED BY <b>ENES BURSALI</b></footer>
+    </section>
+  </main>
+
+  <dialog id="job-dialog" class="app-dialog glass"><form id="job-form"><div class="dialog-heading"><div><p class="eyebrow">İŞ TAKİBİ</p><h2>Yeni iş kaydı</h2></div><button type="button" class="icon-button dialog-close" data-close aria-label="Kapat">×</button></div><label>Müşteri adı <span class="optional">İsteğe bağlı</span><input name="customerName" placeholder="Boş bırakılırsa Müşteri"></label><label>Telefon numarası<input name="phone" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel" required></label><p id="customer-warning" class="notice hidden" role="status"></p><label>Açık adres<input name="address" placeholder="Mahalle, sokak, bina ve daire" autocomplete="street-address" required></label><label>Hizmet kategorisi<select name="category" required></select></label><label>Usta notu <span class="optional">İsteğe bağlı</span><textarea name="notes" rows="3" placeholder="İşle ilgili kısa not"></textarea></label><label id="assignee-label" class="hidden">Atanacak personel<select name="assignedTo"></select></label><p id="job-error" class="error" role="alert"></p><button class="button primary wide" type="submit">İş kaydını oluştur <span>→</span></button></form></dialog>
+
+  <dialog id="resolve-dialog" class="app-dialog glass"><form id="resolve-form"><div class="dialog-heading"><div><p class="eyebrow">İŞİ TAMAMLA</p><h2>İşi çözümle</h2></div><button type="button" class="icon-button dialog-close" data-close aria-label="Kapat">×</button></div><input name="jobId" type="hidden"><p class="muted dialog-copy">İşi kapatmak için yapılan işlem ve alınan ücret bilgilerini girin.</p><label>Yapılan işlem detayı<textarea name="resolution" rows="4" placeholder="Örn. Kilit göbeği değiştirildi" required></textarea></label><label>Alınan ücret (TL)<input name="fee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required></label><p id="resolve-error" class="error" role="alert"></p><button class="button success-button wide" type="submit">✓ İş kaydını kapat</button></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
